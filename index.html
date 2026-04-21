@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proofles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Sentence Synthesis Workspace</p>
+          <h1>Proofles</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="import-button">
+            <input id="import-file" type="file" accept=".md,.markdown,.txt,.html" />
+            Import
+          </label>
+          <button id="export-markdown">Markdown</button>
+          <button id="export-html">HTML</button>
+          <button id="export-docx">DOCX</button>
+          <button id="export-pdf">PDF</button>
+        </div>
+      </header>
+
+      <section class="hero-band">
+        <div>
+          <p class="hero-kicker">Selective revision, not blind regeneration.</p>
+          <p class="hero-copy">
+            Keep the original visible, refine only what needs work, and track sentence provenance line by line.
+          </p>
+        </div>
+        <div class="status-strip">
+          <div><span>Preserved</span><strong id="metric-preserved">0</strong></div>
+          <div><span>Rewritten</span><strong id="metric-rewritten">0</strong></div>
+          <div><span>Locked</span><strong id="metric-locked">0</strong></div>
+          <div><span>Bookmarked</span><strong id="metric-bookmarked">0</strong></div>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <section class="pane pane-source">
+          <div class="pane-header">
+            <div>
+              <p class="pane-label">Source Draft</p>
+              <h2>Original write-up</h2>
+            </div>
+            <button id="reset-demo" class="ghost-button">Restore sample</button>
+          </div>
+          <textarea id="source-input" spellcheck="true"></textarea>
+          <div class="pane-footer">
+            <span>Markdown-like input supported.</span>
+            <span id="source-meta">0 lines</span>
+          </div>
+        </section>
+
+        <aside class="pane pane-controls">
+          <div class="pane-header compact">
+            <div>
+              <p class="pane-label">Decision Lane</p>
+              <h2>Revision controls</h2>
+            </div>
+          </div>
+
+          <section class="control-card selected-context">
+            <p class="card-label">Active sentence</p>
+            <div id="selection-empty" class="empty-state">
+              Select a sentence from either document pane.
+            </div>
+            <div id="selection-panel" class="hidden">
+              <p id="selection-source" class="selection-copy"></p>
+              <div class="control-grid">
+                <button data-action="rephrase">Rephrase</button>
+                <button data-action="shorten">Shorten</button>
+                <button data-action="expand">Expand</button>
+                <button data-action="synthesize">Synthesize</button>
+                <button data-action="lock">Lock</button>
+                <button data-action="eliminate">Eliminate</button>
+                <button data-action="bookmark">Bookmark</button>
+                <button data-action="restore">Restore</button>
+              </div>
+              <label class="field">
+                <span>Editorial note</span>
+                <textarea id="selection-comment" rows="3"></textarea>
+              </label>
+              <label class="field">
+                <span>Manual alternate</span>
+                <textarea id="selection-alternate" rows="3"></textarea>
+              </label>
+              <div class="inline-actions">
+                <button id="save-note" class="ghost-button">Save note</button>
+                <button id="save-alternate" class="ghost-button">Add alternate</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="control-card">
+            <p class="card-label">Alternates</p>
+            <div id="alternate-list" class="stack-list empty-state">
+              No alternates yet.
+            </div>
+          </section>
+
+          <section class="control-card">
+            <p class="card-label">Revision Log</p>
+            <div id="history-list" class="stack-list empty-state">
+              No revisions recorded yet.
+            </div>
+          </section>
+        </aside>
+
+        <section class="pane pane-output">
+          <div class="pane-header">
+            <div>
+              <p class="pane-label">Final Draft</p>
+              <h2>Refined synthesis</h2>
+            </div>
+            <div class="provenance-legend">
+              <span class="pill preserved">Preserved</span>
+              <span class="pill rewritten">Rewritten</span>
+              <span class="pill locked">Locked</span>
+              <span class="pill removed">Removed</span>
+            </div>
+          </div>
+          <div id="preview-output" class="document"></div>
+          <div class="pane-footer">
+            <span>Manual edits stay local to this draft.</span>
+            <span id="output-meta">0 active sentences</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="sentence-template">
+      <article class="sentence-card">
+        <header>
+          <span class="sentence-index"></span>
+          <div class="sentence-state"></div>
+        </header>
+        <p class="sentence-text"></p>
+        <footer>
+          <span class="sentence-note"></span>
+          <div class="sentence-actions">
+            <button data-mini-action="accept">Accept</button>
+            <button data-mini-action="reject">Reject</button>
+            <button data-mini-action="compare">Compare</button>
+          </div>
+        </footer>
+      </article>
+    </template>
+
+    <script src="./script.js"></script>
+  </body>
+  </html>
